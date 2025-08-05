@@ -3,28 +3,43 @@
 #include <boost/program_options.hpp>
 #include <string>
 #include <unordered_map>
+#include <optional>
+#include <expected>
 
 namespace CryptoGuard {
 
+namespace po = boost::program_options;
+using namespace std::literals;
+
 class ProgramOptions {
-public:
+    public:
     ProgramOptions();
     ~ProgramOptions();
 
-    enum class COMMAND_TYPE {
-        ENCRYPT,
-        DECRYPT,
-        CHECKSUM,
-    };
+    enum class COMMAND_TYPE { ENCRYPT, DECRYPT, CHECKSUM };
 
-    void Parse(int argc, char *argv[]);
+    std::optional<std::string> Parse(int argc, char** argv);
 
-    COMMAND_TYPE GetCommand() const { return command_; }
-    std::string GetInputFile() const { return inputFile_; }
-    std::string GetOutputFile() const { return outputFile_; }
-    std::string GetPassword() const { return password_; }
+    COMMAND_TYPE GetCommand() const noexcept {
+        return command_;
+    }
+    std::string GetInputFile() const noexcept {
+        return inputFile_;
+    }
+    std::string GetOutputFile() const noexcept {
+        return outputFile_;
+    }
+    std::string GetPassword() const noexcept {
+        return password_;
+    }
 
-private:
+    auto GetDescription() const noexcept {
+        return desc_;
+    }
+
+    private:
+    std::expected<bool, std::string> isValid(std::string_view path) const noexcept;
+
     COMMAND_TYPE command_;
     const std::unordered_map<std::string_view, COMMAND_TYPE> commandMapping_ = {
         {"encrypt", ProgramOptions::COMMAND_TYPE::ENCRYPT},
@@ -32,11 +47,11 @@ private:
         {"checksum", ProgramOptions::COMMAND_TYPE::CHECKSUM},
     };
 
-    std::string inputFile_;
-    std::string outputFile_;
-    std::string password_;
+    std::string inputFile_ {};
+    std::string outputFile_ {};
+    std::string password_ {};
 
-    boost::program_options::options_description desc_;
+    po::options_description desc_;
 };
 
 }  // namespace CryptoGuard
