@@ -14,9 +14,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 # Ищем необходимые библиотеки
-find_package(OpenSSL REQUIRED)
+find_package(OpenSSL 3.1.1 REQUIRED)
+find_package(Boost 1.83.0 REQUIRED)
 find_package(Boost REQUIRED COMPONENTS program_options)
-find_package(GTest REQUIRED)
+find_package(GTest 1.13.0 REQUIRED)
 
 # Рекурсивно ищем все используемые .cpp и .h файлы, кроме main.cpp
 file(GLOB SRC_FILES "${CMAKE_SOURCE_DIR}/src/*.cpp")
