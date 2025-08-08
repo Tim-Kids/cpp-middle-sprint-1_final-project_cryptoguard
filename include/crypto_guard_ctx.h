@@ -22,7 +22,7 @@ public:
 
 private:
     class Impl;
-    Impl *pImpl_;
+    Impl *pImpl_ = nullptr;
 };
 
 }  // namespace CryptoGuard

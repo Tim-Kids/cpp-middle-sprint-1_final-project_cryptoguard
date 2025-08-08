@@ -7,6 +7,7 @@
 #include <print>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 struct AesCipherParams {
     static const size_t KEY_SIZE = 32;             // AES-256 key size
