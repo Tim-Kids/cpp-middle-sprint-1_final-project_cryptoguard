@@ -7,10 +7,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     # Все предупреждения - это ошибки
-    add_compile_options(-Wfatal-errors -Wall -Werror)
+    add_compile_options(-Wall -Werror)
 
     # Не больше одной ошибки за раз
-    add_compile_options(-fmax-errors=1)
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+        add_compile_options(-fmax-errors=1)
+    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        add_compile_options(-ferror-limit=1)
+    endif()
 endif()
 
 # Ищем необходимые библиотеки

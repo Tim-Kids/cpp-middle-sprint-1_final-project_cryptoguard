@@ -4,19 +4,19 @@
 
 namespace CryptoGuard {
 
-void CryptoGuardCtx::EncryptFile(std::iostream &inStream, std::iostream &outStream, std::string_view password) {
+void CryptoGuardCtx::EncryptFile(std::istream &inStream, std::ostream &outStream, std::string_view password) {
     (void)inStream;
     (void)outStream;
     (void)password;
 }
 
-void CryptoGuardCtx::DecryptFile(std::iostream &inStream, std::iostream &outStream, std::string_view password) {
+void CryptoGuardCtx::DecryptFile(std::istream &inStream, std::ostream &outStream, std::string_view password) {
     (void)inStream;
     (void)outStream;
     (void)password;
 }
 
-std::string CryptoGuardCtx::CalculateChecksum(std::iostream &inStream) {
+std::string CryptoGuardCtx::CalculateChecksum(std::istream &inStream) {
     (void)inStream;
     return "NOT_IMPLEMENTED";
 }
